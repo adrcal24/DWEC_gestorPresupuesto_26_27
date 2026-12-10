@@ -251,6 +251,11 @@ manejadorCancelar.botonAnyadir = botonAnyadir;
 
 botonCancelar.addEventListener("click", manejadorCancelar);
 
+let botonAnyadir = document.getElementById("anyadirgasto-formulario");
+botonAnyadir.disabled = true;
+
+
+
 export{
     mostrarDatoEnId,
     mostrarGastoWeb,
