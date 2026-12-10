@@ -206,6 +206,22 @@ function BorrarEtiquetasHandle() {
     };
 }
 
+function nuevoGastoWebFormulario()
+{
+    const template = document.getElementById("formulario-template");
+    const contenedor = document.getElementById("contenedor-formularios");
+    const plantillaFormulario = template.content.cloneNode(true);
+    
+    contenedor.appendChild(plantillaFormulario);
+
+    let formulario = plantillaFormulario.querySelector("form");
+
+    formulario.addEventListener("submit", function(event)
+    {
+        event.preventDefault(); 
+    });
+}
+
 export{
     mostrarDatoEnId,
     mostrarGastoWeb,
