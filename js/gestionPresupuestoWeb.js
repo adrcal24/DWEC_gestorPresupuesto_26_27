@@ -219,8 +219,37 @@ function nuevoGastoWebFormulario()
     formulario.addEventListener("submit", function(event)
     {
         event.preventDefault(); 
+        let form = event.currentTarget;
+        
+        let descripcion = form.elements.descripcion.value.trim();
+        let valor = parseFloat(form.elements.valor.value);
+        let fecha = form.elements.fecha.value; 
+        let etiquetas = form.elements.etiquetas.value.split(",")
+
+        let gasto1 = new gestionP.CrearGasto(descripcion,valor,fecha,etiquetas);
+        gestionP.anyadirGasto(gasto1);
+        repintar();
+
+        let botonAnyadir = document.getElementById("anyadirgasto-formulario");
+        botonAnyadir.removeAttribute("disabled");
     });
+    document.getElementById("contenedor-formularios").appendChild(plantillaFormulario);
 }
+
+function ManejadorCancelar() {
+  this.handleEvent = function (event) {
+    this.formulario.remove();
+    this.botonAnyadir.removeAttribute("disabled");
+  };
+}
+
+let botonCancelar = formulario.querySelector("button.cancelar");
+let manejadorCancelar = new ManejadorCancelar();
+
+manejadorCancelar.formulario = formulario;
+manejadorCancelar.botonAnyadir = botonAnyadir;
+
+botonCancelar.addEventListener("click", manejadorCancelar);
 
 export{
     mostrarDatoEnId,
