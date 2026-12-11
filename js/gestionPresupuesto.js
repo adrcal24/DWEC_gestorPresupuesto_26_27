@@ -92,7 +92,7 @@
 
         this.mostrarGastoCompleto = function() {
             let fechaObj = new Date(this.fecha);
-            let fechaTexto = fechaObj.toLocaleString('es-ES');
+            let fechaTexto = fechaObj.toLocaleString();
             
             let textoEtiquetas = "";
             for (let i = 0; i < this.etiquetas.length; i++) {
