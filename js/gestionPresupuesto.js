@@ -33,10 +33,10 @@
 
         let parsedDate = new Date(fecha);
         if (typeof fecha === 'string' && !isNaN(parsedDate)) {
-            this.fecha = parsedDate;
+            this.fecha = parsedDate.getTime();
             
         } else {
-            this.fecha = new Date();
+            this.fecha = Date.now();
         }
 
         this.etiquetas = [];
@@ -82,7 +82,7 @@
         this.actualizarFecha = function(nuevaFecha) {
             let parsedDate = new Date(nuevaFecha);
             if (typeof nuevaFecha === 'string' && !isNaN(parsedDate)) {
-                this.fecha = parsedDate;
+                this.fecha = parsedDate.getTime();
             }
         };
 
@@ -163,7 +163,7 @@
         for (let i = 0; i < gastos.length; i++) {
             total += gastos[i].valor;
         }
-        return Number(total.toFixed(2));
+        return Number(total);
     }
 
     function calcularBalance() {
