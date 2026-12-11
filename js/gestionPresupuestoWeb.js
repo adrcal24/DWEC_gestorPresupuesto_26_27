@@ -243,7 +243,7 @@ function ManejadorCancelar() {
   };
 }
 
-let botonCancelar = formulario.querySelector("button.cancelar");
+/*let botonCancelar = formulario.querySelector("button.cancelar");
 let manejadorCancelar = new ManejadorCancelar();
 
 manejadorCancelar.formulario = formulario;
@@ -254,7 +254,7 @@ botonCancelar.addEventListener("click", manejadorCancelar);
 let botonAnyadir = document.getElementById("anyadirgasto-formulario");
 botonAnyadir.disabled = true;
 
-
+*/
 
 export{
     mostrarDatoEnId,
