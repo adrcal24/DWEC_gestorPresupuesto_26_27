@@ -119,9 +119,10 @@
 
         this.obtenerPeriodoAgrupacion  = function(periodo)
         {
-            let anyo = this.fecha.getFullYear();
-            let mes = String(this.fecha.getMonth() + 1).padStart(2, '0');
-            let dia = String(this.fecha.getDate()).padStart(2, '0');
+            let fechaObj = new Date(this.fecha);
+            let anyo = fechaObj.getFullYear();
+            let mes = String(fechaObj.getMonth() + 1).padStart(2, '0');
+            let dia = String(fechaObj.getDate()).padStart(2, '0');
 
             if(periodo === "anyo")
             {
